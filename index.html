@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกมการเรียนรู้: วัฏจักรชีวิตปลาแซลมอน</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: linear-gradient(to bottom, #dbeafe, #93c5fd);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      text-align: center;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.75rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: #3b82f6;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🐟 เกมการเรียนรู้: วัฏจักรชีวิตปลาแซลมอน</h1>
+    <div id="game"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { question: "ปลาแซลมอนวางไข่ในที่แบบใด?", options: ["ทะเลลึก", "กรวดในแม่น้ำ", "ชายฝั่งทะเล"], answer: "กรวดในแม่น้ำ" },
+      { question: "ปลาแซลมอนมีการผสมพันธุ์แบบใด?", options: ["ภายใน", "ภายนอก", "แบ่งตัว"], answer: "ภายนอก" },
+      { question: "ปลาแซลมอน 1 ตัววางไข่ได้ประมาณกี่ฟอง?", options: ["30–100 ฟอง", "3,000–10,000 ฟอง", "100,000 ฟอง"], answer: "3,000–10,000 ฟอง" },
+      { question: "ปลาแซลมอนแอตแลนติกสามารถผสมพันธุ์ได้หลายครั้งหรือไม่?", options: ["ได้", "ไม่ได้"], answer: "ได้" },
+      { question: "ปลาแซลมอนแปซิฟิกส่วนใหญ่มีชะตากรรมอย่างไรหลังวางไข่?", options: ["ยังมีชีวิตอยู่", "ตายหลังวางไข่"], answer: "ตายหลังวางไข่" },
+      { question: "ปลาแซลมอนตัวอ่อนที่เพิ่งออกจากไข่เรียกว่าอะไร?", options: ["Alevin", "Fry", "Parr"], answer: "Alevin" },
+      { question: "ปลาแซลมอนวัยเยาว์ที่เริ่มว่ายน้ำและหากินเองเรียกว่าอะไร?", options: ["Fry", "Smolt", "Parr"], answer: "Fry" },
+      { question: "ปลาแซลมอนวัยเยาว์ที่มีลายข้างลำตัวเป็นแถบ ๆ เรียกว่าอะไร?", options: ["Fry", "Parr", "Adult"], answer: "Parr" },
+      { question: "ระยะที่ปลาแซลมอนเปลี่ยนร่างเพื่อเตรียมออกทะเลเรียกว่าอะไร?", options: ["Smolt", "Fry", "Alevin"], answer: "Smolt" },
+      { question: "ปลาแซลมอนเจริญเติบโตในทะเลใช้เวลาประมาณกี่ปี?", options: ["1–2 ปี", "2–5 ปี", "10 ปี"], answer: "2–5 ปี" },
+      { question: "ปลาแซลมอนมีคุณสมบัติเด่นในการกลับไปวางไข่ที่ใด?", options: ["สถานที่เกิดเดิม", "ทะเลสาบอื่น", "ชายฝั่งใดก็ได้"], answer: "สถานที่เกิดเดิม" },
+      { question: "ปลาแซลมอนใช้ประสาทรับกลิ่นเพื่อทำสิ่งใด?", options: ["หาทางกลับสู่แหล่งเกิด", "หาอาหาร", "หลบผู้ล่า"], answer: "หาทางกลับสู่แหล่งเกิด" },
+      { question: "ปลาแซลมอนจัดเป็นปลาในกลุ่มใด?", options: ["ปลาน้ำจืดแท้", "ปลาอนาโดรมัส (Anadromous)", "ปลาทะเลแท้"], answer: "ปลาอนาโดรมัส (Anadromous)" },
+      { question: "วัฏจักรชีวิตของปลาแซลมอนเริ่มต้นที่ใด?", options: ["ทะเล", "แม่น้ำหรือลำธารน้ำจืด", "ชายฝั่ง"], answer: "แม่น้ำหรือลำธารน้ำจืด" },
+      { question: "ช่วงที่ปลาแซลมอนเดินทางกลับแม่น้ำเรียกว่าอะไร?", options: ["Spawning migration", "Feeding migration", "Seasonal migration"], answer: "Spawning migration" },
+      { question: "ปัจจัยใดที่สำคัญต่อการวางไข่ของปลาแซลมอน?", options: ["อุณหภูมิน้ำและปริมาณออกซิเจน", "แสงแดด", "ความลึกของน้ำ"], answer: "อุณหภูมิน้ำและปริมาณออกซิเจน" },
+      { question: "ปลาแซลมอนที่โตเต็มวัยในทะเลจะกินอาหารประเภทใดมากที่สุด?", options: ["แพลงก์ตอนพืช", "กุ้ง ปลาตัวเล็ก ๆ", "สาหร่าย"], answer: "กุ้ง ปลาตัวเล็ก ๆ" },
+      { question: "การที่ปลาแซลมอนกลับมาวางไข่ที่แม่น้ำเดิมเรียกว่าอะไร?", options: ["Natal homing", "Schooling", "Migration drift"], answer: "Natal homing" },
+      { question: "ปลาแซลมอนมีบทบาทสำคัญต่อระบบนิเวศเพราะอะไร?", options: ["ซากของมันเป็นแหล่งอาหารและธาตุอาหารในแม่น้ำ", "เป็นผู้ล่าอันดับสูงสุด", "ไม่มีผลต่อระบบนิเวศ"], answer: "ซากของมันเป็นแหล่งอาหารและธาตุอาหารในแม่น้ำ" },
+      { question: "ปัจจัยใดเป็นภัยคุกคามต่อการดำรงชีวิตของปลาแซลมอน?", options: ["เขื่อนและการเปลี่ยนแปลงสภาพภูมิอากาศ", "การไหลเวียนของน้ำตามธรรมชาติ", "ปริมาณหิมะละลาย"], answer: "เขื่อนและการเปลี่ยนแปลงสภาพภูมิอากาศ" }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const q = questions[currentQ];
+      let html = `<h2>${q.question}</h2>`;
+      q.options.forEach(opt => {
+        html += `<button onclick=\"checkAnswer('${opt}')\">${opt}</button>`;
+      });
+      html += `<p>ข้อ ${currentQ + 1} / ${questions.length}</p>`;
+      document.getElementById("game").innerHTML = html;
+    }
+
+    function checkAnswer(option) {
+      let feedback = "";
+      if (option === questions[currentQ].answer) {
+        score++;
+        feedback = `<p style='color:green;'>✅ ถูกต้อง!</p>`;
+      } else {
+        feedback = `<p style='color:red;'>❌ ผิด! คำตอบที่ถูกคือ: ${questions[currentQ].answer}</p>`;
+      }
+
+      document.getElementById("game").innerHTML = `
+        <h2>${questions[currentQ].question}</h2>
+        ${feedback}
+        <button onclick=\"nextQuestion()\">ถัดไป</button>
+      `;
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("game").innerHTML = `
+          <h2>🎉 คุณเล่นจบแล้ว!</h2>
+          <p>คุณได้คะแนน ${score} จาก ${questions.length}</p>
+          <button onclick=\"restart()\">เล่นอีกครั้ง</button>
+        `;
+      }
+    }
+
+    function restart() {
+      currentQ = 0;
+      score = 0;
+      showQuestion();
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
